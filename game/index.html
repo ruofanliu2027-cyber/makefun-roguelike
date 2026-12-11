@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #10151d; color: #e8e2d0;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 10px 14px;
+  }
+  #banner {
+    font-size: 30px; font-weight: bold; letter-spacing: 3px;
+    color: #f2c14e; text-align: center; margin: 2px 0 8px;
+    text-shadow: 0 2px 0 #5a3d00;
+  }
+  #layout { display: flex; gap: 16px; align-items: flex-start; }
+  #map {
+    margin: 0; font-size: 19px; line-height: 1.12; letter-spacing: 1px;
+    background: #161e29; border: 2px solid #3d4c63; border-radius: 8px;
+    padding: 10px 12px; white-space: pre;
+  }
+  #panel {
+    width: 430px; font-size: 15.5px; line-height: 1.38;
+    background: #161e29; border: 2px solid #3d4c63; border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .seed { color: #9fb4cc; }
+  .region { font-size: 21px; font-weight: bold; color: #f2c14e; margin: 2px 0; }
+  .changed-tag { color: #ff7a59; }
+  .visited { color: #9fb4cc; }
+  .hp { font-size: 18px; margin: 4px 0; }
+  .bar { color: #7ee08a; letter-spacing: -1px; }
+  .box {
+    border: 1px solid #3d4c63; border-radius: 6px;
+    padding: 7px 9px; margin: 8px 0; background: #121922;
+  }
+  .quest { border-color: #f2c14e; }
+  .clue { border-color: #6fc3df; }
+  .encounter { border-color: #ff7a59; background: #241a16; }
+  .intent { color: #ff7a59; }
+  .changed {
+    border: 2px solid #ff7a59; border-radius: 6px; color: #ffd9cc;
+    padding: 7px 9px; margin: 8px 0; background: #2a1a12; font-weight: bold;
+  }
+  .log { color: #b8c7da; margin-top: 8px; min-height: 50px; }
+  .legend { color: #7d8ea6; font-size: 13.5px; margin-top: 6px; }
+  .outcome-title { font-size: 21px; font-weight: bold; color: #f2c14e; line-height: 1.35; }
+  .outcome-body { margin: 12px 0; }
+  .credits { color: #9fb4cc; border-top: 1px solid #3d4c63; padding-top: 9px; }
+  #footer { color: #9fb4cc; font-size: 15px; margin-top: 9px; text-align: center; }
+  .hero { color: #ffffff; background: #b8860b; font-weight: bold; }
+  .foe { color: #ff7a59; font-weight: bold; }
+  .boss { color: #ff3b30; font-weight: bold; }
+  .gear { color: #ffd94d; font-weight: bold; }
+  .ridge { color: #7d8ea6; }
+  .rock { color: #98a4b5; }
+  .pine { color: #4fae62; }
+  .water { color: #4db6e2; }
+  .scree { color: #c9a86a; }
+  .trail { color: #d8c690; }
+  .ground { color: #46536a; }
+  .ice { color: #bfefff; font-weight: bold; }
+  .chasm { color: #c792ea; font-weight: bold; }
+  .gale { color: #e8e2d0; font-weight: bold; }
+  .rockfall { color: #ff7a59; font-weight: bold; }
+  .clue { color: #6fc3df; font-weight: bold; }
+  .relic { color: #ffd94d; font-weight: bold; }
+  .shrine { color: #c792ea; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="banner">WHEN THE MOUNTAIN CALLS</div>
+<div id="layout">
+  <pre id="map" aria-label="ASCII map of the nine-region mountain pass"></pre>
+  <div id="panel"></div>
+</div>
+<div id="footer">Arrows / hjkl move · bump foes · 1–4 answer intent (strike / brace / gear / retreat to terrain) · . wait · N new seed · Original ASCII art &amp; code, no external assets.</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
